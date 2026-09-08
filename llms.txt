@@ -4,13 +4,13 @@
 
 ## What the site is
 
-A small static site: one main due-date + discount calculator on the homepage, plus focused landing pages (Net 60, generic invoice due date, DSO) and one explainer article. Publisher: Gesmine-Invest Limited (UK company 14120136).
+A small static site: one main due-date + discount calculator on the homepage, plus focused landing pages (Net 45, Net 60, Net 90, EOM 30/60, generic invoice-payment due date, DSO) and one explainer article. Publisher: Gesmine-Invest Limited (UK company 14120136).
 
 ## The calculators
 
-### Due date (homepage + /net-60-calculator/ + /invoice-due-date-calculator/)
+### Due date (homepage + /net-45-calculator/ + /net-60-calculator/ + /net-90-calculator/ + /eom-payment-terms-calculator/ + /invoice-due-date-calculator/)
 
-Inputs: invoice date; start-date **basis** (`invoice` | `delivery` | `eom`); term in days (preset toggle 15/30/45/60/90 or custom); **day mode** (`calendar` | `business`). All three pages expose the same toggle group and the same `calc-engine.js`; the landing pages only differ by which preset button is active by default (net-60-calculator → Net 60, invoice-due-date-calculator → Net 30, same as the homepage).
+Inputs: invoice date; start-date **basis** (`invoice` | `delivery` | `eom`); term in days (preset toggle 15/30/45/60/90 or custom); **day mode** (`calendar` | `business`). All pages expose the same toggle group and the same `calc-engine.js`; the landing pages only differ by which preset button is active by default (net-45-calculator → Net 45, net-60-calculator → Net 60, net-90-calculator → Net 90, eom-payment-terms-calculator → basis defaults to `eom` with the EOM 30 preset, invoice-due-date-calculator → Net 30, same as the homepage).
 
 ```
 start_date =
@@ -48,8 +48,11 @@ DSO = (accounts_receivable / total_credit_sales) * days_in_period   # period def
 ## Pages
 
 - [Home — Net 30 Calculator](https://paymenttermscalculator.com/) — full due-date + 2/10 Net 30 discount calculator, start-date basis selector, calendar/business days, FAQ
+- [/net-45-calculator/](https://paymenttermscalculator.com/net-45-calculator/) — same engine preset to 45 days
 - [/net-60-calculator/](https://paymenttermscalculator.com/net-60-calculator/) — same engine preset to 60 days; Net 60 vs Net 30
-- [/invoice-due-date-calculator/](https://paymenttermscalculator.com/invoice-due-date-calculator/) — generic any-term due date; why the start date matters
+- [/net-90-calculator/](https://paymenttermscalculator.com/net-90-calculator/) — same engine preset to 90 days
+- [/eom-payment-terms-calculator/](https://paymenttermscalculator.com/eom-payment-terms-calculator/) — end-of-month terms; EOM 30, EOM 60, "net 30 end of month", "30 days end of month"
+- [/invoice-due-date-calculator/](https://paymenttermscalculator.com/invoice-due-date-calculator/) — generic any-term invoice-payment due date; why the start date matters
 - [/days-sales-outstanding-calculator/](https://paymenttermscalculator.com/days-sales-outstanding-calculator/) — DSO formula + what counts as a good DSO
 - [/net-30-payment-terms-explained/](https://paymenttermscalculator.com/net-30-payment-terms-explained/) — what Net 30 means, "30 days from what?", seller/buyer notes, FAQ
 - [/about/](https://paymenttermscalculator.com/about/) · [/privacy/](https://paymenttermscalculator.com/privacy/) · [/changelog/](https://paymenttermscalculator.com/changelog/)

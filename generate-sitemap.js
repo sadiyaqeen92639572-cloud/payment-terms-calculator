@@ -2,7 +2,8 @@ const fs = require('fs');
 const DOMAIN = 'https://paymenttermscalculator.com';
 
 const paths = [
-  '/', '/net-60-calculator/', '/invoice-due-date-calculator/',
+  '/', '/net-45-calculator/', '/net-60-calculator/', '/net-90-calculator/',
+  '/eom-payment-terms-calculator/', '/invoice-due-date-calculator/',
   '/days-sales-outstanding-calculator/', '/net-30-payment-terms-explained/',
   '/about/', '/privacy/', '/changelog/'
 ];
