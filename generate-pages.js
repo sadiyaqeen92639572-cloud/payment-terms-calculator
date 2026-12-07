@@ -170,6 +170,8 @@ function netTermPage(term) {
 <section>
   <h2>What Is Net ${term}?</h2>
   <p>Net ${term} means the full invoice amount is due ${term} days after the start date on the invoice. As with Net 30, the start date can be the invoice date, the delivery date, or the end of the invoice month (EOM ${term}) &mdash; check which basis your contract or purchase order specifies. Net ${term} terms are ${enterprise ? 'common in enterprise and large-contract B2B agreements where buyers negotiate longer payment windows' : 'a middle ground between Net 30 and Net 60, common once a trade-credit relationship is established'}.</p>
+  <h2>What Date Is ${term} Days From Today?</h2>
+  <p>The calculator above opens with today's date as the invoice date, so the due date it shows is ${term} calendar days from today. Change the date to count from any invoice, or switch to business days to skip weekends.</p>
   <h2>How a Net ${term} Due Date Is Calculated</h2>
   <p>Due date = start date + ${term} calendar days (or ${term} business days if your agreement excludes weekends). Enter the invoice date above and pick your start-date basis for the exact due date. For an early-payment discount such as 2/10 Net ${term}, use the <a href="/">main calculator</a>, which adds a discount deadline and savings figure.</p>
 </section>
@@ -188,8 +190,8 @@ ${PRESET_SCRIPT}`;
     ]
   };
   write(`net-${term}-calculator`, layout({
-    title: `Net ${term} Calculator — Invoice Due Date (2026)`,
-    description: `Free Net ${term} due date calculator with a start-date selector (invoice, delivery, or end of month) and business-days option.`,
+    title: `Net ${term} Calculator — ${term} Days From Today or Invoice Date (2026)`,
+    description: `What date is ${term} days from today? Free Net ${term} due date calculator that opens on today's date, with a start-date selector (invoice, delivery, or end of month) and business-days option.`,
     canonicalPath: `/net-${term}-calculator/`,
     h1: `Net ${term} Calculator`,
     subtitle: `Calculate your Net ${term} invoice due date — invoice, delivery, or end-of-month basis`,
@@ -253,8 +255,8 @@ netTermPage(90);
 </section>
 <section>
   <h2>Frequently Asked Questions</h2>
-  <div class="faq-item"><h3>What is EOM 30?</h3><p>End of month, 30 days &mdash; the 30-day clock starts on the last day of the invoice month, so any invoice dated in a given month is due 30 days after that month ends.</p></div>
-  <div class="faq-item"><h3>What is EOM 60?</h3><p>End of month, 60 days &mdash; payment is due 60 days after the last day of the invoice month.</p></div>
+  <div class="faq-item"><h3>What is EOM 30 (EOM30)?</h3><p>End of month, 30 days &mdash; the 30-day clock starts on the last day of the invoice month, so any invoice dated in a given month is due 30 days after that month ends.</p></div>
+  <div class="faq-item"><h3>What is EOM 60 (EOM60)?</h3><p>End of month, 60 days &mdash; payment is due 60 days after the last day of the invoice month.</p></div>
   <div class="faq-item"><h3>What does "net 30 end of month" mean?</h3><p>The same as EOM 30: the Net 30 term counts from month-end rather than from the invoice date.</p></div>
   <div class="faq-item"><h3>How do I calculate a "30 days end of month" due date?</h3><p>Take the last calendar day of the invoice's month and add 30 days. The calculator above does this for any term length.</p></div>
 </section>
@@ -265,8 +267,8 @@ ${PRESET_SCRIPT}`;
     '@graph': [
       webApp({ name: 'EOM Payment Terms Calculator', description: 'Free end-of-month (EOM) payment terms calculator for EOM 30, EOM 60 and other end-of-month due dates.' }),
       faqJsonLd([
-        ['What is EOM 30?', 'End of month, 30 days — the 30-day clock starts on the last day of the invoice month, so any invoice dated in a given month is due 30 days after that month ends.'],
-        ['What is EOM 60?', 'End of month, 60 days — payment is due 60 days after the last day of the invoice month.'],
+        ['What is EOM 30 (EOM30)?', 'End of month, 30 days — the 30-day clock starts on the last day of the invoice month, so any invoice dated in a given month is due 30 days after that month ends.'],
+        ['What is EOM 60 (EOM60)?', 'End of month, 60 days — payment is due 60 days after the last day of the invoice month.'],
         ['What does "net 30 end of month" mean?', 'The same as EOM 30: the Net 30 term counts from month-end rather than from the invoice date.'],
         ['How do I calculate a "30 days end of month" due date?', "Take the last calendar day of the invoice's month and add 30 days."]
       ]),
@@ -274,10 +276,10 @@ ${PRESET_SCRIPT}`;
     ]
   };
   write('eom-payment-terms-calculator', layout({
-    title: 'EOM Payment Terms Calculator — EOM 30 & EOM 60 Due Dates (2026)',
-    description: 'Calculate end-of-month (EOM) payment due dates: EOM 30, EOM 60, net 30 end of month and 30 days end of month terms — invoice or delivery basis, calendar or business days.',
+    title: 'EOM30 & EOM60 Calculator — EOM Payment Terms Due Dates (2026)',
+    description: 'Calculate end-of-month (EOM) payment due dates: EOM30, EOM60, net 30 end of month and 30 days end of month terms — invoice or delivery basis, calendar or business days.',
     canonicalPath: '/eom-payment-terms-calculator/',
-    h1: 'EOM Payment Terms Calculator',
+    h1: 'EOM Payment Terms Calculator (EOM30, EOM60)',
     subtitle: 'End-of-month due dates — EOM 30, EOM 60, and any "days end of month" term',
     jsonLd, bodyHtml: body
   }));
